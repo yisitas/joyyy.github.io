@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>happy birthdayy sayanggg 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: radial-gradient(circle at bottom, #0d1b2a, #000);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 5px auto;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4081;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(255,64,129,0.4);
+    }
+
+    button:hover {
+      background: #ff709d;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="judul">happy birthday sayanggg</h1>
+  <p id="pesan">semoga tahun ini bawa kebahagiaan, kesehatan, dan impian kamu tercapai semuaaa.  
+     kamu keren sekali bisa bertahan sampai detik inii. 16 tahun bukan waktu yang sebentar, kamu sangat amat kerennn, aku bangga sama kamuuu</p>
+  <button id="tombol" onclick="startSurprise()">yahaaa kepo yaa?</button>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    const judul = document.getElementById("judul");
+    const pesan = document.getElementById("pesan");
+    const tombol = document.getElementById("tombol");
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    let fireworks = [];
+
+    class Firework {
+      constructor(x, y, colors) {
+        this.x = x;
+        this.y = y;
+        this.particles = [];
+        this.colors = colors;
+        for (let i = 0; i < 60; i++) {
+          this.particles.push(new Particle(x, y, colors));
+        }
+      }
+      draw() {
+        this.particles.forEach(p => p.update());
+      }
+    }
+
+    class Particle {
+      constructor(x, y, colors) {
+        this.x = x;
+        this.y = y;
+        this.angle = Math.random() * 2 * Math.PI;
+        this.speed = Math.random() * 5 + 2;
+        this.vx = Math.cos(this.angle) * this.speed;
+        this.vy = Math.sin(this.angle) * this.speed;
+        this.alpha = 1;
+        this.life = Math.random() * 30 + 30;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= 0.015;
+        this.life--;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2, 0, 2 * Math.PI);
+        ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      fireworks.forEach((fw, i) => {
+        fw.draw();
+        if (fw.particles.every(p => p.life <= 0)) {
+          fireworks.splice(i, 1);
+        }
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function randomColorSet() {
+      const sets = [
+        ["255,99,71","255,215,0","255,255,255"],
+        ["30,144,255","0,255,127","255,20,147"],
+        ["186,85,211","255,140,0","173,255,47"]
+      ];
+      return sets[Math.floor(Math.random()*sets.length)];
+    }
+
+    function launchFirework() {
+      fireworks.push(new Firework(Math.random()*w, Math.random()*h/2, randomColorSet()));
+    }
+
+    function startSurprise() {
+      // mulai fireworks
+      setInterval(launchFirework, 600);
+
+      // ganti teks
+      judul.textContent = "selamat ulang tahun sayangg";
+      pesan.textContent = "selamat ulang tahun untuk seseorang yang selalu sabar nagdepin aku, even di saat aku sulit dimengerti. terima kasih sudah jadi tempat pulang yang tenang, yang gapernah lelah ada di samping akuuu. semogaa di tahun ini, semua doa dan impian kamu bisa tercapai dan semoga kamu sehat selaluu supaya bisa tetap sama aku teruss. aku bangga punya kamu dan aku bersyukur bisa jalanin hari-hari bareng orang sebaik kamu. panjang umur, sehat selalu, dan jangan pernah berhenti jadi versi terbaik dari diri kamu sayanggg.";
+      tombol.style.display = "none"; // tombol hilang setelah diklik
+    }
+  </script>
+</body>
+</html>
